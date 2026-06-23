@@ -1,6 +1,9 @@
 """Módulo de tabelas fiscais estáticas offline: NCM, CFOP, CST, CEST, alíquotas ICMS."""
 
-from ._tools import register
+try:
+    from ._tools import register
+except ImportError:  # fastmcp ausente (SDK leve, sem extra [server])
+    register = None  # type: ignore
 from .schemas import (
     CESTResponse,
     CFOPResponse,
